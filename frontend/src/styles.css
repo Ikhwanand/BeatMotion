@@ -1,0 +1,338 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ── BeatMotion Dark Theme ──────────────────────────────── */
+:root {
+  --bm-bg: #0a0a1a;
+  --bm-bg-secondary: #0e0e24;
+  --bm-surface: #1a1a2e;
+  --bm-surface-hover: #252540;
+  --bm-surface-glow: rgba(108, 92, 231, 0.06);
+  --bm-border: rgba(255, 255, 255, 0.08);
+  --bm-border-hover: rgba(108, 92, 231, 0.3);
+  --bm-text: #ffffff;
+  --bm-text-secondary: #a0a0b8;
+  --bm-text-muted: #6b6b80;
+  --bm-primary: #6c5ce7;
+  --bm-primary-glow: rgba(108, 92, 231, 0.4);
+  --bm-secondary: #00d2ff;
+  --bm-secondary-glow: rgba(0, 210, 255, 0.3);
+  --bm-accent: #ff6b9d;
+  --bm-accent-glow: rgba(255, 107, 157, 0.3);
+  --bm-success: #00f5a0;
+  --bm-success-glow: rgba(0, 245, 160, 0.3);
+  --bm-warning: #ffd93d;
+  --bm-gradient-primary: linear-gradient(135deg, #6c5ce7, #a855f7);
+  --bm-gradient-secondary: linear-gradient(135deg, #00d2ff, #0ea5e9);
+  --bm-gradient-accent: linear-gradient(135deg, #ff6b9d, #ee5a24);
+  --bm-gradient-success: linear-gradient(135deg, #00f5a0, #10b981);
+  --bm-gradient-hero: linear-gradient(135deg, #6c5ce7 0%, #a855f7 30%, #00d2ff 70%, #00f5a0 100%);
+  --bm-header-bg: rgba(10, 10, 26, 0.85);
+  --bm-card-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --bm-glow-shadow: 0 0 30px rgba(108, 92, 231, 0.15), 0 0 60px rgba(108, 92, 231, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--bm-text);
+  font-family: var(--font-sans);
+  background-color: var(--bm-bg);
+  background-image:
+    radial-gradient(ellipse 1200px 600px at 10% -5%, rgba(108, 92, 231, 0.12), transparent 60%),
+    radial-gradient(ellipse 1000px 500px at 90% -10%, rgba(0, 210, 255, 0.08), transparent 55%),
+    radial-gradient(ellipse 800px 400px at 50% 100%, rgba(255, 107, 157, 0.06), transparent 50%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Subtle grid overlay ────────────────────────────────── */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at 50% 30%, black, transparent 70%);
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+.page-wrap {
+  width: min(1200px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+/* ── Typography ─────────────────────────────────────────── */
+a {
+  color: var(--bm-secondary);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+a:hover {
+  color: var(--bm-primary);
+}
+
+/* ── Card ───────────────────────────────────────────────── */
+.bm-card {
+  background: linear-gradient(165deg, var(--bm-surface), rgba(26, 26, 46, 0.6));
+  border: 1px solid var(--bm-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--bm-card-shadow);
+  backdrop-filter: blur(12px);
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bm-card:hover {
+  border-color: var(--bm-border-hover);
+  box-shadow: var(--bm-card-shadow), var(--bm-glow-shadow);
+  transform: translateY(-4px);
+}
+
+/* ── Glassmorphism panel ────────────────────────────────── */
+.bm-glass {
+  background: rgba(26, 26, 46, 0.5);
+  border: 1px solid var(--bm-border);
+  border-radius: 1rem;
+  backdrop-filter: blur(16px);
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+.bm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: none;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.bm-btn-primary {
+  background: var(--bm-gradient-primary);
+  color: #fff;
+  box-shadow: 0 4px 16px var(--bm-primary-glow);
+}
+
+.bm-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--bm-primary-glow);
+}
+
+.bm-btn-outline {
+  background: transparent;
+  color: var(--bm-text-secondary);
+  border: 1px solid var(--bm-border);
+}
+
+.bm-btn-outline:hover {
+  border-color: var(--bm-border-hover);
+  color: var(--bm-text);
+  background: var(--bm-surface-glow);
+}
+
+/* ── Nav link ───────────────────────────────────────────── */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--bm-text-secondary);
+  font-weight: 500;
+  padding: 0.25rem 0;
+  transition: color 180ms ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--bm-gradient-primary);
+  border-radius: 1px;
+  transition: transform 200ms ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--bm-text);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ── Glow text ──────────────────────────────────────────── */
+.glow-text {
+  background: var(--bm-gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Instrument card ────────────────────────────────────── */
+.instrument-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.instrument-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  border-radius: inherit;
+}
+
+.instrument-card:hover::before {
+  opacity: 1;
+}
+
+.instrument-card--drums::before {
+  background: radial-gradient(circle at 50% 80%, rgba(108, 92, 231, 0.15), transparent 60%);
+}
+.instrument-card--piano::before {
+  background: radial-gradient(circle at 50% 80%, rgba(0, 210, 255, 0.15), transparent 60%);
+}
+.instrument-card--guitar::before {
+  background: radial-gradient(circle at 50% 80%, rgba(255, 107, 157, 0.15), transparent 60%);
+}
+.instrument-card--theremin::before {
+  background: radial-gradient(circle at 50% 80%, rgba(0, 245, 160, 0.15), transparent 60%);
+}
+.instrument-card--beatpad::before {
+  background: radial-gradient(circle at 50% 80%, rgba(255, 217, 61, 0.15), transparent 60%);
+}
+
+/* ── Animations ─────────────────────────────────────────── */
+.rise-in {
+  animation: rise-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fade-in 500ms ease both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ── Webcam canvas ──────────────────────────────────────── */
+.webcam-container {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--bm-border);
+  box-shadow: var(--bm-card-shadow);
+}
+
+.webcam-container video,
+.webcam-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.webcam-container canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ── Drum zone hit effect ───────────────────────────────── */
+@keyframes drum-hit {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--hit-color, var(--bm-primary-glow));
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px 8px var(--hit-color, var(--bm-primary-glow));
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.drum-zone-hit {
+  animation: drum-hit 200ms ease-out;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bm-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bm-surface-hover);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bm-text-muted);
+}
